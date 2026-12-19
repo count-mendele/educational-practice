@@ -85,19 +85,19 @@ def evaluate(prng_func, count=10_000, seed=67):
 def period_detect(prng_func, seed=67, max_count=100_000):
     # задаём "генераторы" чисел и состояний
     gen, get_state = prng_func(seed)
-    # множество "увиденных" состояний
-    states = {get_state()}
+    # словарь "увиденных" состояний: ключ - состояние, значение - шаг
+    states = {get_state(): 0}
     # выполняем max_count раз
-    for step in range(max_count):
+    for step in range(1, max_count + 1):
         # получаем очередное число
         gen()
         # получаем очередное состояние
         current_state = get_state()
-        # если состояние есть в словаре, возвращаем шаг, на котором оно было найдено
+        # если состояние есть в словаре, возвращаем разницу 1-й и текущей "встреч"
         if current_state in states:
-            return step + 1
-        # иначе добавляем его во множество
-        states.add(current_state)
+            return step - states[current_state]
+        # иначе добавляем его в словарь
+        states[current_state] = step
     # если период не найден, то он больше max_count
     return f"Период больше {max_count}"
 

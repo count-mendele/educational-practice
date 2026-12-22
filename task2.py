@@ -69,6 +69,8 @@ def random_str(num):
     return "".join(random.choice(alphabet) for _ in range(num))
 
 
+# задаём сид для проверки
+random.seed(2026)
 # размер таблицы
 TABLE_SIZE = 31
 # размер строк
@@ -102,7 +104,7 @@ deviation = (functools.reduce(
     0.0
 ) / TABLE_SIZE) ** 0.5
 print(f"Размер таблицы: {TABLE_SIZE}")
-print(f"Всего строк в таблице: {total}")
+print(f"Кол-во строк в таблице: {total}")
 print(f"Длины бакетов:\n{lengths}")
 print(f"Идеальная средняя длина бакета: {ideal:.1f}")
 print(f"Минимальная длина бакета: {min(lengths)}")
